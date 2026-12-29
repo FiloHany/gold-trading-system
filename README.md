@@ -1,74 +1,53 @@
-# Gold Trading System - Docker Deployment
+<img src=".github/banner.svg" width="100%" alt="Gold Trading System: From a simple crossover script to a desktop app with ML and agents.">
 
-This is a containerized version of the Gold Trading System. Follow these instructions to deploy and run the system on any computer.
+# Gold Trading System
 
-## Prerequisites
+My earlier gold (XAUUSD) trading project, kept to show how it grew. It holds a desktop trading app, six versions of an EMA crossover bot, Telegram alerts, and first experiments with machine learning and LLM agents.
 
-1. Install Docker Desktop:
-   - Windows: [Docker Desktop for Windows](https://docs.docker.com/desktop/install/windows-install/)
-   - Mac: [Docker Desktop for Mac](https://docs.docker.com/desktop/install/mac-install/)
-   - Linux: [Docker Engine](https://docs.docker.com/engine/install/)
+## What is inside
 
-2. Install MetaTrader 5 on the host machine
+| Path | What it does |
+| :-- | :-- |
+| `trading_app.py` | PyQt6 desktop app to connect, configure and run the bot |
+| `Auto_trade.py`, `Auto_trade_v2.py` to `v6.py` | EMA crossover bot, version by version |
+| `main.py` | EMA and RSI strategies that report to Telegram |
+| `strategies/` | EMA, RSI and news analysis |
+| `Agents/MLBot.py`, `Agents/MLAgent.py` | Random Forest signal models |
+| `Agents/mt5_trading_agent.py` | LangGraph agent that trades through tools, using a local Ollama model |
+| `brokers/mt5_client.py` | MetaTrader 5 connection |
 
-## Deployment Steps
-
-1. **Create Configuration File**:
-   ```bash
-   # Copy the template and edit with your details
-   cp .env.template .env
-   ```
-   Edit the `.env` file with your MetaTrader 5 credentials.
-
-2. **Build and Start the Container**:
-   ```bash
-   docker-compose up -d
-   ```
-
-3. **View Logs**:
-   ```bash
-   docker-compose logs -f
-   ```
-
-4. **Stop the System**:
-   ```bash
-   docker-compose down
-   ```
-
-## Important Notes
-
-- The trading system runs in a container but connects to MetaTrader 5 on your host machine
-- Logs are stored in the `./logs` directory
-- The system will automatically restart if it crashes
-- Your source code is protected within the container
-
-## Troubleshooting
-
-1. If connection to MT5 fails:
-   - Ensure MetaTrader 5 is running on the host machine
-   - Verify your credentials in the .env file
-   - Check your internet connection
-
-2. If the container keeps restarting:
-   - Check the logs: `docker-compose logs -f`
-   - Verify your MT5 credentials
-   - Ensure MetaTrader 5 is running
-
-## Security Notes
-
-- Keep your .env file secure and never share it
-- The source code is protected inside the Docker container
-- Regular backups of the logs directory are recommended
-
-## Updates
-
-To update the system:
-```bash
-docker-compose down
-docker-compose build --no-cache
-docker-compose up -d
+```mermaid
+flowchart LR
+  A[MT5 prices] --> B[EMA and RSI]
+  A --> C[Random Forest]
+  D[News] --> E[LLM analysis]
+  B --> F[Trade management]
+  C --> F
+  F --> G[MetaTrader 5]
+  B --> H[Telegram alerts]
+  E --> H
 ```
 
-## Support
+## Quick start
 
-For support or questions, please contact the system administrator. 
+Needs Windows with a MetaTrader 5 terminal.
+
+```bash
+pip install -r requirements.txt
+copy env.template .env
+python trading_app.py
+```
+
+The numbered `Auto_trade` scripts keep their settings at the top of the file. Fill those in before running one.
+
+## Status
+
+No longer developed, and it has no verified results. The ideas continued in [multi-agent-gold-trading](https://github.com/FiloHany/multi-agent-gold-trading) and [ichimoku-gold-bots](https://github.com/FiloHany/ichimoku-gold-bots).
+
+## Disclaimer
+
+Research and educational code, not financial advice. Trading can lose money. Use a demo account.
+
+---
+
+Built by [Filopater Hany](https://github.com/FiloHany) · [LinkedIn](https://linkedin.com/in/filo-hany)
